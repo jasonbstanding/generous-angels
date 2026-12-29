@@ -12,7 +12,7 @@
 
 ## 3. Release
 
-- [ ] 3.1 Commit the source and rebuilt `dist/`, and merge to `main`; verify `git show main:dist/CNAME` and that `main:dist/index.html` contains the script
-- [ ] 3.2 Deploy with `git subtree push --prefix dist origin gh-pages`, or if rejected the forced split push in the README; verify `origin/gh-pages` contains `CNAME` and `https://whisky.jasonbstanding.com/` loads
+- [x] 3.1 Commit the source and rebuilt `dist/`, and merge to `main`; verify `git show main:dist/CNAME` and that `main:dist/index.html` contains the script
+- [x] 3.2 Deploy with `git subtree push --prefix dist origin gh-pages`, or if rejected the forced split push in the README; verify `origin/gh-pages` contains `CNAME` and `https://whisky.jasonbstanding.com/` loads
 - [ ] 3.3 Visit the live app and verify the visit appears in GoatCounter and no analytics cookie is set
 - [ ] 3.4 Restore the work set aside in 1.2; verify the four modified files are back on `feature/imagegen`
