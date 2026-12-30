@@ -37,7 +37,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWhiskyData } from '../composables/useWhiskyData'
 import RankingTable from '../components/RankingTable.vue'
-import type { WhiskyBottle } from '../types'
+import { isNamed, type WhiskyBottle } from '../types'
 
 const route = useRoute()
 const router = useRouter()
@@ -85,7 +85,7 @@ function groupBy(field: keyof WhiskyBottle): Map<string, WhiskyBottle[]> {
   const map = new Map<string, WhiskyBottle[]>()
   for (const b of bottles.value) {
     const key = b[field] as string
-    if (!key) continue
+    if (!isNamed(key)) continue
     if (!map.has(key)) map.set(key, [])
     map.get(key)!.push(b)
   }

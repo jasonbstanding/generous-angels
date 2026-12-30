@@ -13,8 +13,8 @@
     <div class="card-body">
       <h3 class="card-title">{{ bottle.title }}</h3>
       <div class="card-meta">
-        <span v-if="bottle.distillery" class="tag" @click="setFilter('distillery', bottle.distillery!)">{{ bottle.distillery }}</span>
-        <span v-if="bottle.bottler" class="tag tag-bottler" @click="setFilter('bottler', bottle.bottler!)">{{ bottle.bottler }}</span>
+        <span v-if="isNamed(bottle.distillery)" class="tag" @click="setFilter('distillery', bottle.distillery!)">{{ bottle.distillery }}</span>
+        <span v-if="isNamed(bottle.bottler)" class="tag tag-bottler" @click="setFilter('bottler', bottle.bottler!)">{{ bottle.bottler }}</span>
         <span class="tag" :class="`state-${bottle.state}`">{{ bottle.state }}</span>
       </div>
       <div class="card-dates">
@@ -42,7 +42,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import type { WhiskyBottle } from '../types'
+import { isNamed, type WhiskyBottle } from '../types'
 import ImageModal from './ImageModal.vue'
 
 defineProps<{ bottle: WhiskyBottle }>()
