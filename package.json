@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && git subtree push --prefix dist origin gh-pages"
+    "deploy": "npm run build && git add -A dist && (git diff --cached --quiet -- dist || git commit -m 'build: dist' -- dist) && git subtree push --prefix dist origin gh-pages"
   },
   "dependencies": {
     "vue": "^3.5.13",
