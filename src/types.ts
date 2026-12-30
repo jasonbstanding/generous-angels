@@ -10,3 +10,6 @@ export interface WhiskyBottle {
   image_sml: string
   image_lg: string
 }
+
+// "(none)" is the blog's term for "no distillery / bottler recorded": filterable, but never shown
+export const isNamed = (name: string): boolean => !!name && name !== '(none)'

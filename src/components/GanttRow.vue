@@ -2,7 +2,7 @@
   <div class="row">
     <div class="row-label" :title="bottle.title">
       <span class="label-name">{{ bottle.title }}</span>
-      <span v-if="bottle.distillery" class="label-sub">{{ bottle.distillery }}</span>
+      <span v-if="isNamed(bottle.distillery)" class="label-sub">{{ bottle.distillery }}</span>
     </div>
     <div class="row-bar-area">
       <!-- Bought-date dot at axis position -->
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { WhiskyBottle } from '../types'
+import { isNamed, type WhiskyBottle } from '../types'
 
 const props = defineProps<{
   bottle: WhiskyBottle
